@@ -1,5 +1,6 @@
 import Input from "./Input.jsx";
 import Select from "./Select.jsx";
+import SubmitButton from "../../ui/SubmitButton.jsx";
 
 export default function Form(){
     return (
@@ -17,11 +18,9 @@ export default function Form(){
                 <option value='1'>Одноместные</option>
                 <option value='2'>Двухместные</option>
             </Select>
-            <button type='submit'
-                    className='w-full bg-[#F97316] justify-center items-center py-3.5 rounded-lg'
-            >
+            <SubmitButton>
                 <span className='text-sm text-white font-bold'>Найти свободные</span>
-            </button>
+            </SubmitButton>
         </form>
     )
 }
