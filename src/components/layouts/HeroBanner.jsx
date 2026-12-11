@@ -1,4 +1,5 @@
 import HeroBannerPhoto from '../../assets/hero_banner.jpg'
+import Form from "../features/HeroBannerForm/Form.jsx";
 
 export default function HeroBanner(){
     return (
@@ -37,6 +38,7 @@ export default function HeroBanner(){
                          className='object-cover rounded-2xl'
                     />
                 </div>
+                <Form/>
             </div>
         </section>
     )
