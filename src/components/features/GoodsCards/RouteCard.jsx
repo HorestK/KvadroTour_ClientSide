@@ -1,19 +1,19 @@
 import NoImage from '../../../assets/no_image.jpg'
 import CardAttributes from "./CardAttributes.jsx";
 import Attribute from "./Attribute.jsx";
-import Button from "./Button.jsx";
+import Button from "../../ui/Button.jsx";
 import TagItem from "./TagItem.jsx";
 import RaitingBar from "./RaitingBar.jsx";
 
 export default function RouteCard() {
     return (
-        <div className='bg-white border border-[#E5E7EB] rounded-xl'>
+        <div className='bg-white border border-[#E5E7EB] rounded-xl md:min-w-[300px] grow-1'>
             <div className='relative'>
                 <img src={NoImage}
                      alt='vehicle'
-                     className='object-cover rounded-t-xl'
+                     className='object-cover rounded-t-xl w-full md:max-h-[175px]'
                 />
-                <div className='absolute inset-0 p-4 flex flex-col gap-20'>
+                <div className='absolute inset-0 p-4 flex flex-col gap-[30%]'>
                     <TagItem/>
                     <RaitingBar/>
                 </div>
