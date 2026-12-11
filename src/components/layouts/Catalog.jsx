@@ -1,5 +1,8 @@
 import CategoryItem from "../features/Catalog/CategoryItem.jsx";
 import Search from "../features/Catalog/Search.jsx";
+import VehicleCard from "../features/GoodsCards/VehicleCard.jsx";
+import RouteCard from "../features/GoodsCards/RouteCard.jsx";
+import Pagination from "../ui/Pagination.jsx";
 
 export default function Catalog(){
     return (
@@ -24,6 +27,9 @@ export default function Catalog(){
                 <CategoryItem/>
             </div>
             <Search/>
+            <VehicleCard/>
+            <RouteCard/>
+            <Pagination/>
         </section>
     )
 }
