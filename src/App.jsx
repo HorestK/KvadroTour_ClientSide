@@ -1,6 +1,8 @@
 import Header from "./components/layouts/Header.jsx";
 import HeroBanner from "./components/layouts/HeroBanner.jsx";
-import Catalog from "./components/layouts/Catalog.jsx";
+import CatalogSection from "./components/layouts/CatalogSection.jsx";
+import ReviewItem from "./components/features/Reviews/ReviewItem.jsx";
+import ReviewSection from "./components/layouts/ReviewsSection.jsx";
 
 
 function App() {
@@ -8,7 +10,8 @@ function App() {
         <>
             <Header/>
             <HeroBanner/>
-            <Catalog/>
+            <CatalogSection/>
+            <ReviewSection/>
         </>
     )
 }
