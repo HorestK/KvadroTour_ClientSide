@@ -5,7 +5,7 @@ import SubmitButton from "../../ui/SubmitButton.jsx";
 export default function Form(){
     return (
         <form className='bg-[#F7F8FA] border border-[#E5E7EB] rounded-xl p-4'>
-            <div className='flex md:grid md:grid-cols-2 flex-col gap-3 mb-3'>
+            <div className='flex flex-col md:grid md:grid-cols-2 lg:flex lg:flex-row gap-3 mb-3'>
                 <Input type='date'
                        title='Дата заезда'/>
                 <Input type='time'

@@ -7,7 +7,7 @@ import RaitingBar from "./RaitingBar.jsx";
 
 export default function RouteCard() {
     return (
-        <div className='bg-white border border-[#E5E7EB] rounded-xl md:min-w-[300px] grow-1'>
+        <div className='bg-white border border-[#E5E7EB] rounded-xl'>
             <div className='relative'>
                 <img src={NoImage}
                      alt='vehicle'

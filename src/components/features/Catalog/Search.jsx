@@ -11,7 +11,7 @@ export default function Search(){
             <SubmitButton className='px-4'>
                 <span className='text-sm text-white font-bold'>Найти</span>
             </SubmitButton>
-            <div className='w-full flex flex-wrap gap-2.5'>
+            <div className='w-full flex flex-wrap gap-2.5 lg:w-auto'>
                 <DefaultButton className='flex items-center'>
                     <span className='text-xs text-[#374151] mr-1.5'>Цена: до 4 500 ₽/ч</span>
                 </DefaultButton>

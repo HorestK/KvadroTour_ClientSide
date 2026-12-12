@@ -29,7 +29,7 @@ export default function CatalogSection(){
                     <CategoryItem/>
                 </div>
                 <Search/>
-                <div className='w-full flex flex-wrap gap-5'>
+                <div className='flex flex-col md:grid md: grid-cols-2 md: gap-5 lg:grid-cols-3'>
                     <VehicleCard/>
                     <VehicleCard/>
                     <VehicleCard/>

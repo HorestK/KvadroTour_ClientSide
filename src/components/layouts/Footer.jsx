@@ -5,7 +5,7 @@ export default function Footer(){
     return (
         <footer className='bg-[#14181F] pt-16 pb-10'>
             <Container>
-                <div className='flex flex-col md:grid md:grid-cols-2 gap-6'>
+                <div className='flex flex-col md:grid md:grid-cols-2 lg:flex lg:flex-row gap-6'>
                     <section className='flex flex-col gap-2.5'>
                         <div className='flex gap-2.5 items-center'>
                             <Logo/>

@@ -13,6 +13,20 @@ export default function Header(){
                         <Logo/>
                         <span className='text-base font-bold'>КвадроТур</span>
                     </div>
+                    <div className='hidden lg:flex items-center gap-6'>
+                        <button type='button'>
+                            <span className='text-sm text-[#4B5563]'>Техника</span>
+                        </button>
+                        <button type='button'>
+                            <span className='text-sm text-[#4B5563]'>Маршруты</span>
+                        </button>
+                        <button type='button'>
+                            <span className='text-sm text-[#4B5563]'>Отзывы</span>
+                        </button>
+                        <button type='button'>
+                            <span className='text-sm text-[#4B5563]'>Контакты</span>
+                        </button>
+                    </div>
                     <div className='flex gap-2.5'>
                         <DefaultButton>
                             <span className='text-sm font-bold'>Войти</span>
@@ -20,7 +34,7 @@ export default function Header(){
                         <Button className='hidden md:block'>
                             <span className='text-sm text-white font-bold'>Личный кабинет</span>
                         </Button>
-                        <button className='border border-[#D1D5DB] rounded-[10px] p-3'>
+                        <button className='border border-[#D1D5DB] rounded-[10px] p-3 lg:hidden'>
                             <Menu className='size-4'/>
                         </button>
                     </div>
