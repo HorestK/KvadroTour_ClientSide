@@ -5,11 +5,15 @@ import Button from "../../ui/Button.jsx";
 import TagItem from "./TagItem.jsx";
 import RaitingBar from "./RaitingBar.jsx";
 
-export default function RouteCard() {
+export default function RouteCard({route}) {
+    const mainPhotoHandle = () => {
+        return route?.photos ? route.photos.find( p => p?.isMain === true).path : NoImage
+    }
+
     return (
         <div className='bg-white border border-[#E5E7EB] rounded-xl'>
             <div className='relative'>
-                <img src={NoImage}
+                <img src={mainPhotoHandle()}
                      alt='vehicle'
                      className='object-cover rounded-t-xl w-full md:max-h-[175px]'
                 />
@@ -18,22 +22,20 @@ export default function RouteCard() {
                     <RaitingBar/>
                 </div>
             </div>
-            <div className='flex flex-col gap-2.5 px-4'>
-                <span className='text-xs text-[#6B7280]'>Двухместный • Утилитарный</span>
-                <h3 className='text-base font-bold'>CFMOTO CFORCE 600 EPS</h3>
+            <div className='flex flex-col gap-2.5 px-4 py-2.5'>
+                <span className='text-xs text-[#6B7280]'>{route.category.name}</span>
+                <h3 className='text-base font-bold'>{route.name.toUpperCase()}</h3>
                 <CardAttributes>
-                    <Attribute/>
-                    <Attribute/>
-                    <Attribute/>
-                    <Attribute/>
+                    {route.attributes.map( a => <Attribute key={a.id} name={a.name} value={a.value}/> )}
                 </CardAttributes>
-                <div className='flex justify-between items-center border-t border-[#F3F4F6] pt-1.5 mb-2.5'>
+                <div className='flex justify-between items-center border-t border-[#F3F4F6] pt-1.5'>
                     <div>
-                        <span className='text-lg font-bold'>3 200 ₽</span>
+                        <span className='text-xs text-[#6B7280] mr-1'>от</span>
+                        <span className='text-lg font-bold'>{route.pricePerHour + ' ₽'}</span>
                         <span className='text-xs text-[#6B7280]'>/ час</span>
                     </div>
                     <Button>
-                        <span className='text-xs text-white'>Записаться</span>
+                    <span className='text-xs text-white'>Записаться</span>
                     </Button>
                 </div>
             </div>
