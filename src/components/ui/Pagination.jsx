@@ -1,31 +1,45 @@
 import {ChevronLeft, ChevronRight} from 'lucide-react'
 import {useCatalogStore} from "../../stores/catalogStore.js";
-import {Link} from "react-router-dom";
+import useQueryParams from "../../helpers/useQueryParams.js";
 
 export default function Pagination(){
     const {
         productsMeta,
-        productsLinks,
     } = useCatalogStore()
+
+    const [updateParams] = useQueryParams()
 
     const page = productsMeta.current_page
     const lastPage = productsMeta.last_page
 
-    return page === lastPage ||
+    const handleClickNext = () => {
+        updateParams({
+            page: page + 1
+        })
+    }
+
+    const handleClickPrev = () => {
+        updateParams({
+            page: page - 1
+        })
+    }
+
+    return (
         <div className='w-full flex justify-center'>
             <div className='flex border border-[#D1D5DB] rounded-xl p-1.5 w-fit'>
                 {page > 1 ?
-                    <Link to={productsLinks.prev}
-                          className='size-9 flex items-center justify-center border border-[#D1D5DB] rounded-sm'
+                    <button type='button'
+                            onClick={handleClickPrev}
+                            className='size-9 flex items-center justify-center border border-[#D1D5DB] rounded-sm'
                     >
                         <ChevronLeft className='size-4'/>
-                    </Link>
+                    </button>
                     :
-                    <Link to={productsLinks.prev}
-                          className='size-9 hidden items-center justify-center border border-[#D1D5DB] rounded-sm'
+                    <button type='button'
+                            className='size-9 hidden items-center justify-center border border-[#D1D5DB] rounded-sm'
                     >
                         <ChevronLeft className='size-4'/>
-                    </Link>
+                    </button>
                 }
                 <div className='px-3 flex items-center'>
                     <span className='text-xs'>
@@ -33,18 +47,20 @@ export default function Pagination(){
                     </span>
                 </div>
                 {page < lastPage ?
-                    <Link to={productsLinks.next}
-                          className='size-9 flex items-center justify-center border border-[#D1D5DB] rounded-sm'
+                    <button type='button'
+                            onClick={handleClickNext}
+                            className='size-9 flex items-center justify-center border border-[#D1D5DB] rounded-sm'
                     >
                         <ChevronRight className='size-4'/>
-                    </Link>
+                    </button>
                     :
-                    <Link to={productsLinks.next}
-                          className='size-9 hidden items-center justify-center border border-[#D1D5DB] rounded-sm'
+                    <button type='button'
+                            className='size-9 hidden items-center justify-center border border-[#D1D5DB] rounded-sm'
                     >
                         <ChevronRight className='size-4'/>
-                    </Link>
+                    </button>
                 }
             </div>
         </div>
+    )
 }

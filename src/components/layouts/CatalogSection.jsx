@@ -9,6 +9,11 @@ import {useEffect} from 'react'
 import {useSearchParams} from "react-router-dom";
 import CategoryParamDestroyer from "../features/Catalog/CategoryParamDestroyer.jsx";
 
+const DEFAULT_PARAMS = {
+    page: '1',
+    sort_by: 'name_a_to_z'
+}
+
 export default function CatalogSection(){
     const {
         getProducts,
@@ -20,10 +25,26 @@ export default function CatalogSection(){
     } = useCatalogStore()
 
     const [searchParams, setSearchParams] = useSearchParams()
+    const stringParams = searchParams.toString()
 
     useEffect(() => {
-        getProducts(Array.from(searchParams.entries()))
-    }, [searchParams.toString()]);
+        const next = new URLSearchParams(searchParams)
+        let hasDefaultsMissing = false
+
+        Object.entries(DEFAULT_PARAMS).forEach( ([key, value]) => {
+            if( !next.has(key) ) {
+                next.set(key, value)
+                hasDefaultsMissing = true
+            }
+        } )
+
+        if(hasDefaultsMissing) {
+            setSearchParams(next, { replace: true })
+            return
+        }
+
+        getProducts(Array.from( next.entries() ))
+    }, [stringParams, setSearchParams]);
 
     useEffect(() => {
         getCategories()

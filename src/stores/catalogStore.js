@@ -15,7 +15,7 @@ export const useCatalogStore
     setCategories: newCategories => set( () => ({categories: newCategories}) ),
 
     getProducts: async (params) => {
-        const url = new URL('http://localhost:8000/api/catalog')
+        const url = new URL('http://localhost:8000/api/catalog?page=1&sort_by=name_a_to_z')
         params.map( p => url.searchParams.set(p[0], p[1]) )
         const res = await axios.get(url)
 

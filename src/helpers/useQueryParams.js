@@ -17,5 +17,5 @@ export default function useQueryParams(){
         })
     )
 
-    return [updateParams]
+    return [updateParams, searchParams]
 }
