@@ -7,15 +7,19 @@ export const useCatalogStore
     productsMeta: [],
     productsLinks: [],
     categories: [],
+    brands: [],
+    difficulties: [],
 
     setProducts: newProducts => set( () => ({products: newProducts}) ),
     setProductsMeta: newProductsMeta => set( () => ({productsMeta: newProductsMeta}) ),
     setProductsLinks: newProductsLinks => set( () => ({productsLinks: newProductsLinks}) ),
 
     setCategories: newCategories => set( () => ({categories: newCategories}) ),
+    setBrands: newBrands => set( () => ({brands: newBrands}) ),
+    setDifficulties: newDifficulties => set( () => ({difficulties: newDifficulties}) ),
 
     getProducts: async (params) => {
-        const url = new URL('http://localhost:8000/api/catalog?page=1&sort_by=name_a_to_z')
+        const url = new URL('http://localhost:8000/api/catalog')
         params.map( p => url.searchParams.set(p[0], p[1]) )
         const res = await axios.get(url)
 
@@ -27,5 +31,15 @@ export const useCatalogStore
     getCategories: async () => {
         const res = await axios.get('http://localhost:8000/api/categories')
         get().setCategories(res.data.data)
+    },
+
+    getBrands: async () => {
+        const res = await axios.get('http://localhost:8000/api/brands')
+        get().setBrands(res.data.data)
+    },
+
+    getDifficulties: async () => {
+        const res = await axios.get('http://localhost:8000/api/difficulties')
+        get().setDifficulties(res.data.data)
     }
 }))
