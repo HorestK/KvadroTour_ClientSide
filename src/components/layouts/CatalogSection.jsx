@@ -18,10 +18,8 @@ export default function CatalogSection(){
     const {
         getProducts,
         products,
-        productsMeta,
-        productsLinks,
-        getCategories,
-        categories,
+        getVehicleCategories,
+        vehicleCategories,
     } = useCatalogStore()
 
     const [searchParams, setSearchParams] = useSearchParams()
@@ -47,7 +45,7 @@ export default function CatalogSection(){
     }, [stringParams, setSearchParams]);
 
     useEffect(() => {
-        getCategories()
+        getVehicleCategories()
     }, []);
 
     return (
@@ -61,12 +59,20 @@ export default function CatalogSection(){
                     </p>
                 </div>
                 <div className='flex flex-wrap gap-2'>
-                    <CategoryParamDestroyer/>
-                    {categories.map( (c, idx) => <CategoryItem key={idx} category={c}/> )}
+                    <h3 className='text-xl font-bold mb-1.5 w-full'>Категории квадроциклов</h3>
+                    <div className='flex flex-wrap gap-2'>
+                        <CategoryParamDestroyer/>
+                        {vehicleCategories.map(c => <CategoryItem key={c.id} category={c}/>)}
+                    </div>
+                    {/*<h3 className='text-xl font-bold mb-1.5 w-full'>Категории маршрутов</h3>*/}
+                    {/*<div className='flex flex-wrap gap-2'>*/}
+                    {/*    <CategoryParamDestroyer/>*/}
+                    {/*    {vehicleCategories.map(c => <CategoryItem key={c.id} category={c}/>)}*/}
+                    {/*</div>*/}
                 </div>
                 <Search/>
                 <div className='flex flex-col md:grid md: grid-cols-2 md: gap-5 lg:grid-cols-3'>
-                    {products.map( (p, idx) => p?.brand
+                    {products.map((p, idx) => p?.brand
                         ? <VehicleCard key={idx} vehicle={p}/>
                         : <RouteCard key={idx} route={p}/>
                     )}

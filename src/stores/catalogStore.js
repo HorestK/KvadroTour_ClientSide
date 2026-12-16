@@ -6,7 +6,7 @@ export const useCatalogStore
     products: [],
     productsMeta: [],
     productsLinks: [],
-    categories: [],
+    vehicleCategories: [],
     brands: [],
     difficulties: [],
 
@@ -14,7 +14,7 @@ export const useCatalogStore
     setProductsMeta: newProductsMeta => set( () => ({productsMeta: newProductsMeta}) ),
     setProductsLinks: newProductsLinks => set( () => ({productsLinks: newProductsLinks}) ),
 
-    setCategories: newCategories => set( () => ({categories: newCategories}) ),
+    setVehicleCategories: newCategories => set( () => ({vehicleCategories: newCategories}) ),
     setBrands: newBrands => set( () => ({brands: newBrands}) ),
     setDifficulties: newDifficulties => set( () => ({difficulties: newDifficulties}) ),
 
@@ -28,9 +28,9 @@ export const useCatalogStore
         get().setProductsLinks(res.data.links)
     },
 
-    getCategories: async () => {
-        const res = await axios.get('http://localhost:8000/api/categories')
-        get().setCategories(res.data.data)
+    getVehicleCategories: async () => {
+        const res = await axios.get('http://localhost:8000/api/categories/vehicle')
+        get().setVehicleCategories(res.data.data)
     },
 
     getBrands: async () => {
