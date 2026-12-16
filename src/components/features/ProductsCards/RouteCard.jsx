@@ -23,7 +23,9 @@ export default function RouteCard({route}) {
                 </div>
             </div>
             <div className='flex flex-col gap-2.5 px-4 py-2.5'>
-                <span className='text-xs text-[#6B7280]'>{route.category.name}</span>
+                <span className='text-xs text-[#6B7280]'>
+                    {`Сложность: ${route.difficulty.name}` + ' • ' + route.category.name}
+                </span>
                 <h3 className='text-base font-bold'>{route.name.toUpperCase()}</h3>
                 <CardAttributes>
                     {route.attributes.map( a => <Attribute key={a.id} name={a.name} value={a.value}/> )}

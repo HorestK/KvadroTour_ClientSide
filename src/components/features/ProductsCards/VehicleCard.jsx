@@ -23,8 +23,12 @@ export default function VehicleCard({vehicle}) {
                 </div>
             </div>
             <div className='flex flex-col gap-2.5 px-4 py-2.5'>
-                <span className='text-xs text-[#6B7280]'>{vehicle.category.name}</span>
-                <h3 className='text-base font-bold'>{vehicle.name.toUpperCase()}</h3>
+                <span className='text-xs text-[#6B7280]'>
+                    {vehicle.category.name}
+                </span>
+                <h3 className='text-base font-bold'>
+                    {vehicle.brand.name + ' ' + vehicle.name}
+                </h3>
                 <CardAttributes>
                     {vehicle.attributes.map( a => <Attribute key={a.id} name={a.name} value={a.value}/> )}
                     <Attribute name='Залог' value={vehicle.deposit + ' ₽'}/>
