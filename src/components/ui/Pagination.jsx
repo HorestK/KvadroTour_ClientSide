@@ -11,7 +11,7 @@ export default function Pagination(){
     const page = productsMeta.current_page
     const lastPage = productsMeta.last_page
 
-    return (
+    return page === lastPage ||
         <div className='w-full flex justify-center'>
             <div className='flex border border-[#D1D5DB] rounded-xl p-1.5 w-fit'>
                 {page > 1 ?
@@ -47,5 +47,4 @@ export default function Pagination(){
                 }
             </div>
         </div>
-    )
 }

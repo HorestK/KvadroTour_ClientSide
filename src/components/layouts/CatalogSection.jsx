@@ -7,6 +7,7 @@ import Container from "./Container.jsx";
 import {useCatalogStore} from "../../stores/catalogStore.js";
 import {useEffect} from 'react'
 import {useSearchParams} from "react-router-dom";
+import CategoryParamDestroyer from "../features/Catalog/CategoryParamDestroyer.jsx";
 
 export default function CatalogSection(){
     const {
@@ -14,14 +15,19 @@ export default function CatalogSection(){
         products,
         productsMeta,
         productsLinks,
+        getCategories,
+        categories,
     } = useCatalogStore()
 
     const [searchParams, setSearchParams] = useSearchParams()
-    const page = searchParams.get('page') || 1
 
     useEffect(() => {
-        getProducts(page)
+        getProducts(Array.from(searchParams.entries()))
     }, [searchParams.toString()]);
+
+    useEffect(() => {
+        getCategories()
+    }, []);
 
     return (
         <section className='bg-[#F7F8FA] border-y border-[#E5E7EB] pt-8 pb-4'>
@@ -34,16 +40,8 @@ export default function CatalogSection(){
                     </p>
                 </div>
                 <div className='flex flex-wrap gap-2'>
-                    <CategoryItem/>
-                    <CategoryItem/>
-                    <CategoryItem/>
-                    <CategoryItem/>
-                    <CategoryItem/>
-                    <CategoryItem/>
-                    <CategoryItem/>
-                    <CategoryItem/>
-                    <CategoryItem/>
-                    <CategoryItem/>
+                    <CategoryParamDestroyer/>
+                    {categories.map( (c, idx) => <CategoryItem key={idx} category={c}/> )}
                 </div>
                 <Search/>
                 <div className='flex flex-col md:grid md: grid-cols-2 md: gap-5 lg:grid-cols-3'>
