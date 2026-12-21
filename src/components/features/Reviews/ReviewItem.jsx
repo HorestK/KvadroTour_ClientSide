@@ -1,8 +1,8 @@
 import {Star} from 'lucide-react'
 
-export default function ReviewItem(){
+export default function ReviewItem({className = ''}){
     return (
-        <div className='bg-white border border-[#E5E7EB] rounded-xl p-6 flex flex-col gap-2 max-w-[300px] shrink-0'>
+        <div className={`bg-white border border-[#E5E7EB] rounded-xl p-6 flex flex-col gap-2 shrink-0 ${className}`}>
             <div className='flex justify-between'>
                 <span className='text-base font-bold'>Алексей К.</span>
                 <div className='flex'>

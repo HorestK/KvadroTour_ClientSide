@@ -1,19 +1,13 @@
-import Header from "./components/layouts/Header.jsx";
-import HeroBanner from "./components/layouts/HeroBanner.jsx";
-import CatalogSection from "./components/layouts/CatalogSection.jsx";
-import ReviewSection from "./components/layouts/ReviewsSection.jsx";
-import Footer from "./components/layouts/Footer.jsx";
-
+import {Routes, Route} from 'react-router-dom'
+import MainPage from "./components/pages/MainPage.jsx";
+import ProductPage from "./components/pages/ProductPage.jsx";
 
 function App() {
     return (
-        <>
-            <Header/>
-            <HeroBanner/>
-            <CatalogSection/>
-            <ReviewSection/>
-            <Footer/>
-        </>
+        <Routes>
+            <Route path='/' element={<MainPage/>}/>
+            <Route path='/products' element={<ProductPage/>}/>
+        </Routes>
     )
 }
 

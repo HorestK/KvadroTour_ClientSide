@@ -7,13 +7,13 @@ export default function ReviewSection(){
             <Container className='flex flex-col gap-6'>
                 <h2 className='text-2xl font-bold'>Отзывы клиентов</h2>
                 <div className='flex flex-nowrap overflow-auto gap-5'>
-                    <ReviewItem/>
-                    <ReviewItem/>
-                    <ReviewItem/>
-                    <ReviewItem/>
-                    <ReviewItem/>
-                    <ReviewItem/>
-                    <ReviewItem/>
+                    <ReviewItem className='max-w-[300px]'/>
+                    <ReviewItem className='max-w-[300px]'/>
+                    <ReviewItem className='max-w-[300px]'/>
+                    <ReviewItem className='max-w-[300px]'/>
+                    <ReviewItem className='max-w-[300px]'/>
+                    <ReviewItem className='max-w-[300px]'/>
+                    <ReviewItem className='max-w-[300px]'/>
                 </div>
             </Container>
         </section>
