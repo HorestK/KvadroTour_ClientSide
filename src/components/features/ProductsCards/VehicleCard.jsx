@@ -1,9 +1,9 @@
 import NoImage from '../../../assets/no_image.jpg'
 import CardAttributes from "./CardAttributes.jsx";
 import Attribute from "./Attribute.jsx";
-import Button from "../../ui/Button.jsx";
 import TagItem from "./TagItem.jsx";
 import RaitingBar from "./RaitingBar.jsx";
+import {generatePath, Link} from 'react-router';
 
 export default function VehicleCard({vehicle}) {
     const mainPhotoHandle = () => {
@@ -24,10 +24,10 @@ export default function VehicleCard({vehicle}) {
             </div>
             <div className='flex flex-col gap-2.5 px-4 py-2.5'>
                 <span className='text-xs text-[#6B7280]'>
-                    {vehicle.category.name}
+                    {vehicle.category.name + ' • ' + vehicle.brand.name}
                 </span>
                 <h3 className='text-base font-bold'>
-                    {vehicle.brand.name + ' ' + vehicle.name}
+                    {vehicle.name}
                 </h3>
                 <CardAttributes>
                     {vehicle.attributes.map( a => <Attribute key={a.id} name={a.name} value={a.value}/> )}
@@ -38,9 +38,10 @@ export default function VehicleCard({vehicle}) {
                         <span className='text-lg font-bold'>{vehicle.pricePerHour + ' ₽'}</span>
                         <span className='text-xs text-[#6B7280]'>/ час</span>
                     </div>
-                    <Button>
+                    <Link to={generatePath('/vehicles/:id', {id: vehicle.id})}
+                          className='bg-[#F97316] px-3.5 py-2.5 rounded-lg flex items-center'>
                         <span className='text-xs text-white'>Выбрать время</span>
-                    </Button>
+                    </Link>
                 </div>
             </div>
         </div>

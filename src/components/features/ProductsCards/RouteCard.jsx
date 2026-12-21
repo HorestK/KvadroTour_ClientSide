@@ -1,9 +1,9 @@
 import NoImage from '../../../assets/no_image.jpg'
 import CardAttributes from "./CardAttributes.jsx";
 import Attribute from "./Attribute.jsx";
-import Button from "../../ui/Button.jsx";
 import TagItem from "./TagItem.jsx";
 import RaitingBar from "./RaitingBar.jsx";
+import {Link, generatePath} from "react-router";
 
 export default function RouteCard({route}) {
     const mainPhotoHandle = () => {
@@ -36,9 +36,10 @@ export default function RouteCard({route}) {
                         <span className='text-lg font-bold'>{route.pricePerHour + ' ₽'}</span>
                         <span className='text-xs text-[#6B7280]'>/ час</span>
                     </div>
-                    <Button>
-                    <span className='text-xs text-white'>Записаться</span>
-                    </Button>
+                    <Link to={generatePath('/routes/:id', {id: route.id})}
+                          className='bg-[#F97316] px-3.5 py-2.5 rounded-lg flex items-center'>
+                        <span className='text-xs text-white'>Записаться</span>
+                    </Link>
                 </div>
             </div>
         </div>

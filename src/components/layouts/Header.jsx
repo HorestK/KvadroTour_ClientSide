@@ -3,16 +3,18 @@ import DefaultButton from "../ui/DefaultButton.jsx";
 import {Menu} from 'lucide-react'
 import Button from "../ui/Button.jsx";
 import Container from "./Container.jsx";
+import {Link} from "react-router-dom";
 
 export default function Header(){
     return (
         <header className='py-3.5 border-b border-[#E5E7EB]'>
             <Container>
                 <div className='w-full h-10 flex items-center justify-between'>
-                    <div className='flex gap-2.5 items-center'>
+                    <Link to='/'
+                          className='flex gap-2.5 items-center'>
                         <Logo/>
                         <span className='text-base font-bold'>КвадроТур</span>
-                    </div>
+                    </Link>
                     <div className='hidden lg:flex items-center gap-6'>
                         <button type='button'>
                             <span className='text-sm text-[#4B5563]'>Техника</span>
