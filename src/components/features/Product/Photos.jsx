@@ -7,12 +7,14 @@ export default function Photos({photos, className = ''}){
 
     return (
         <div className={`flex flex-col gap-2.5 ${className}`}>
-            <img src={mainPhoto}
-                 alt='Product photo'
-                 className='object-fill rounded-xl h-[220px]'
-            />
+            <div className='aspect-[4/3] w-full flex justify-center bg-white'>
+                <img src={mainPhoto}
+                     alt='Product photo'
+                     className='object-cover w-full h-full rounded-xl'
+                />
+            </div>
             <div className='grid grid-cols-2 gap-2 md:flex'>
-                {otherPhotos?.map( (p, idx) => <PhotoSwapper key={idx} photoName='' photo={p?.path}/> )}
+                {otherPhotos?.map((p, idx) => <PhotoSwapper key={idx} photoName='' photo={p?.path}/> )}
             </div>
         </div>
     )

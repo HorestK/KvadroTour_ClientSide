@@ -13,10 +13,12 @@ export default function VehicleCard({vehicle}) {
     return (
         <div className='bg-white border border-[#E5E7EB] rounded-xl'>
             <div className='relative'>
-                <img src={mainPhotoHandle()}
-                     alt='vehicle'
-                     className='object-cover rounded-t-xl w-full md:max-h-[175px]'
-                />
+                <div className='flex justify-center aspect-[4/3] p-6 rounded-t-xl h-[220px] w-full'>
+                    <img src={mainPhotoHandle()}
+                         alt='vehicle'
+                         className='object-contain w-full h-full'
+                    />
+                </div>
                 <div className='absolute inset-0 p-4 flex flex-col gap-[30%]'>
                     <TagItem/>
                     <RaitingBar/>
