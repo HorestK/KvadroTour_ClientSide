@@ -1,5 +1,5 @@
 import {create} from "zustand";
-import axios from "axios";
+import axios from "../api/axios.js";
 
 export const useRouteStore = create( (set, get) => ({
     route: {},
@@ -7,7 +7,7 @@ export const useRouteStore = create( (set, get) => ({
     setRoute: newRoute => set( () => ({route: newRoute}) ),
 
     getRoute: async (id) => {
-        const res = await axios.get(`http://localhost:8000/api/routes/${id}`)
+        const res = await axios.get(`/api/routes/${id}`)
         get().setRoute(res.data.data)
     }
 }) )

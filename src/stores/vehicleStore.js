@@ -1,5 +1,5 @@
 import {create} from "zustand";
-import axios from "axios";
+import axios from "../api/axios.js";
 
 export const useVehicleStore = create( (set, get) => ({
     vehicle: {},
@@ -7,7 +7,7 @@ export const useVehicleStore = create( (set, get) => ({
     setVehicle: newVehicle => set( () => ({vehicle: newVehicle}) ),
 
     getVehicle: async (id) => {
-        const res = await axios.get(`http://localhost:8000/api/vehicles/${id}`)
+        const res = await axios.get(`/api/vehicles/${id}`)
         get().setVehicle(res.data.data)
     }
 }) )
