@@ -1,7 +1,7 @@
 import {Routes, Route} from 'react-router-dom'
 import MainPage from "./components/pages/MainPage.jsx";
 import VehiclePage from "./components/pages/VehiclePage.jsx";
-import RoutePage from "./components/pages/RoutetPage.jsx";
+import RoutePage from "./components/pages/RoutePage.jsx";
 
 function App() {
     return (
